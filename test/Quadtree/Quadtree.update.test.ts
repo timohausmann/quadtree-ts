@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from 'vitest';
 import { Quadtree } from '../../src/Quadtree';
 import { Rectangle } from '../../src/Rectangle';
 
@@ -38,8 +39,8 @@ describe('Quadtree.update', () => {
         const rect1 = new Rectangle({ x: 25, y: 25, width: 10, height: 10 });
         tree.insert(rect1);
 
-        jest.spyOn(tree, 'remove');
-        jest.spyOn(tree, 'insert');
+        vi.spyOn(tree, 'remove');
+        vi.spyOn(tree, 'insert');
 
         tree.update(rect1);
 

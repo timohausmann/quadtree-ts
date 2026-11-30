@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from 'vitest';
 import { Quadtree } from '../../src/Quadtree';
 import { Rectangle } from '../../src/Rectangle';
 
@@ -34,11 +35,11 @@ describe('Quadtree.join', () => {
             tree.insert(rects[i]);
         }
 
-        jest.spyOn(tree, 'join');
-        jest.spyOn(tree.nodes[0], 'join');
-        jest.spyOn(tree.nodes[1], 'join');
-        jest.spyOn(tree.nodes[2], 'join');
-        jest.spyOn(tree.nodes[3], 'join');
+        vi.spyOn(tree, 'join');
+        vi.spyOn(tree.nodes[0], 'join');
+        vi.spyOn(tree.nodes[1], 'join');
+        vi.spyOn(tree.nodes[2], 'join');
+        vi.spyOn(tree.nodes[3], 'join');
 
         tree.join();
 

@@ -1,9 +1,11 @@
+import { describe, expect, test } from 'vitest';
 import { Quadtree, QuadtreeProps } from '../../src/Quadtree';
 import type { Rectangle } from '../../src/Rectangle';
 import type { Circle } from '../../src/Circle';
 import type { Line } from '../../src/Line';
 import type { Indexable } from '../../src/types';
 import { expectTypeOf } from 'expect-type';
+
 type ObjectsTypeDefault = Rectangle | Circle | Line | Indexable;
 
 describe('Quadtree.constructor', () => {

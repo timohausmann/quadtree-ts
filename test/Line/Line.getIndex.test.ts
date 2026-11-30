@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { Line } from '../../src/Line';
 
 describe('Line.prototype.qtIndex', () => {

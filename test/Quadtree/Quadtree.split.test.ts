@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { Quadtree } from '../../src/Quadtree';
 
 describe('Quadtree.split', () => {

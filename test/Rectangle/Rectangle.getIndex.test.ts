@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { Rectangle } from '../../src/Rectangle';
 
 describe('Rectangle.prototype.qtIndex', () => {

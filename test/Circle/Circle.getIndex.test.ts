@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { Circle } from '../../src/Circle';
 
 describe('Circle.prototype.qtIndex', () => {

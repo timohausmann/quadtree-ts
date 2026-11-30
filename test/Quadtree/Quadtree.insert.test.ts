@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from 'vitest';
 import { Quadtree } from '../../src/Quadtree';
 import { Rectangle } from '../../src/Rectangle';
 
@@ -36,10 +37,10 @@ describe('Quadtree.insert', () => {
         const rect = new Rectangle({ x: 0, y: 0, width: 100, height: 100 });
         tree.split();
 
-        jest.spyOn(tree.nodes[0], 'insert');
-        jest.spyOn(tree.nodes[1], 'insert');
-        jest.spyOn(tree.nodes[2], 'insert');
-        jest.spyOn(tree.nodes[3], 'insert');
+        vi.spyOn(tree.nodes[0], 'insert');
+        vi.spyOn(tree.nodes[1], 'insert');
+        vi.spyOn(tree.nodes[2], 'insert');
+        vi.spyOn(tree.nodes[3], 'insert');
 
         tree.insert(rect);
         expect(tree.nodes[0].insert).toHaveBeenCalledTimes(1);
@@ -50,7 +51,7 @@ describe('Quadtree.insert', () => {
 
     test('calls split when maxObjects has been reached', () => {
         const tree = new Quadtree({ width: 100, height: 100 });
-        jest.spyOn(tree, 'split');
+        vi.spyOn(tree, 'split');
         for (let i = 0; i <= tree.maxObjects; i++) {
             const rect = new Rectangle({ x: 0, y: 0, width: 100, height: 100 });
             tree.insert(rect);
@@ -60,7 +61,7 @@ describe('Quadtree.insert', () => {
 
     test('does not call split when maxLevels has been reached', () => {
         const tree = new Quadtree({ width: 100, height: 100, maxObjects: 10, maxLevels: 0 });
-        jest.spyOn(tree, 'split');
+        vi.spyOn(tree, 'split');
         for (let i = 0; i <= tree.maxObjects; i++) {
             const rect = new Rectangle({ x: 0, y: 0, width: 100, height: 100 });
             tree.insert(rect);

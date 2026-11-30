@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from 'vitest';
 import { Quadtree } from '../../src/Quadtree';
 import { Rectangle } from '../../src/Rectangle';
 
@@ -25,10 +26,10 @@ describe('Quadtree.retrieve', () => {
         const tree = new Quadtree({ width: 100, height: 100 });
         const retrieve = new Rectangle({ x: 0, y: 0, width: 100, height: 100 });
         tree.split();
-        jest.spyOn(tree.nodes[0], 'retrieve');
-        jest.spyOn(tree.nodes[1], 'retrieve');
-        jest.spyOn(tree.nodes[2], 'retrieve');
-        jest.spyOn(tree.nodes[3], 'retrieve');
+        vi.spyOn(tree.nodes[0], 'retrieve');
+        vi.spyOn(tree.nodes[1], 'retrieve');
+        vi.spyOn(tree.nodes[2], 'retrieve');
+        vi.spyOn(tree.nodes[3], 'retrieve');
 
         tree.retrieve(retrieve);
         expect(tree.nodes[0].retrieve).toHaveBeenCalledTimes(1);

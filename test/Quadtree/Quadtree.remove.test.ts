@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from 'vitest';
 import { Quadtree } from '../../src/Quadtree';
 import { Rectangle } from '../../src/Rectangle';
 
@@ -84,10 +85,10 @@ describe('Quadtree.remove', () => {
         tree.insert(rect1);
         tree.insert(rect2);
 
-        jest.spyOn(tree.nodes[0], 'remove');
-        jest.spyOn(tree.nodes[1], 'remove');
-        jest.spyOn(tree.nodes[2], 'remove');
-        jest.spyOn(tree.nodes[3], 'remove');
+        vi.spyOn(tree.nodes[0], 'remove');
+        vi.spyOn(tree.nodes[1], 'remove');
+        vi.spyOn(tree.nodes[2], 'remove');
+        vi.spyOn(tree.nodes[3], 'remove');
 
         tree.remove(rect1, true);
         expect(tree.nodes[0].remove).toHaveBeenCalledTimes(1);
@@ -100,7 +101,7 @@ describe('Quadtree.remove', () => {
         const tree = new Quadtree({ width: 100, height: 100 });
         const rect = new Rectangle({ x: 0, y: 0, width: 100, height: 100 });
 
-        jest.spyOn(tree, 'join');
+        vi.spyOn(tree, 'join');
 
         tree.split();
         tree.insert(rect);

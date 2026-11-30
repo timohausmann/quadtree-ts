@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { Circle } from '../../src/Circle';
 import { Quadtree } from '../../src/Quadtree';
 import { Rectangle } from '../../src/Rectangle';
