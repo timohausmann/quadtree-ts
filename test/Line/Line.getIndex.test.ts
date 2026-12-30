@@ -60,21 +60,26 @@ describe('Line.prototype.qtIndex', () => {
         expect(line.qtIndex({ x: 0, y: 0, width: 100, height: 100 })).toEqual([1, 3]);
     });
 
-    /**
-     * @remarks
-     * There is a bug where detection fails on corner intersections
-     * when the line enters/exits the node exactly at corners (45°)
-     * {@link https://stackoverflow.com/a/18292964/860205}
-     */
-    // test('identifies diagonal / overstretch', () => {
-    //     const line = new Line({ x1: 125, y1: -25, x2: -25, y2: 125 });
-    //     expect(line.qtIndex({x: 0, y: 0, width: 100, height: 100})).toEqual([0, 2]);
-    // });
+    test('identifies diagonal / overstretch in both directions', () => {
+        const node = { x: 0, y: 0, width: 100, height: 100 };
+        const line = new Line({ x1: 125, y1: -25, x2: -25, y2: 125 });
+        const reversed = new Line({ x1: -25, y1: 125, x2: 125, y2: -25 });
+        expect(line.qtIndex(node)).toEqual([0, 2]);
+        expect(reversed.qtIndex(node)).toEqual([0, 2]);
+    });
 
-    // test('identifies diagonal \\ overstretch', () => {
-    //     const line = new Line({ x1: -25, y1: -25, x2: 125, y2: 125 });
-    //     expect(line.qtIndex({x: 0, y: 0, width: 100, height: 100})).toEqual([1, 3]);
-    // });
+    test('identifies diagonal \\ overstretch in both directions', () => {
+        const node = { x: 0, y: 0, width: 100, height: 100 };
+        const line = new Line({ x1: -25, y1: -25, x2: 125, y2: 125 });
+        const reversed = new Line({ x1: 125, y1: 125, x2: -25, y2: -25 });
+        expect(line.qtIndex(node)).toEqual([1, 3]);
+        expect(reversed.qtIndex(node)).toEqual([1, 3]);
+    });
+
+    test('ignores a line that only touches a corner', () => {
+        const line = new Line({ x1: -25, y1: 25, x2: 25, y2: -25 });
+        expect(line.qtIndex({ x: 0, y: 0, width: 100, height: 100 })).toEqual([]);
+    });
 
     test('identifies edge', () => {
         const node = { x: 0, y: 0, width: 100, height: 100 };

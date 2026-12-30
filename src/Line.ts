@@ -258,9 +258,7 @@ export class Line<CustomDataType = void> implements LineGeometry, Indexable {
      * @beta
      *
      * @remarks
-     * There is a bug where detection fails on corner intersections
-     * when the line enters/exits the node exactly at corners (45°)
-     * {@link https://stackoverflow.com/a/18292964/860205}
+     * Crossing the interior counts, but touching only a corner or an edge does not.
      *
      * @param x1 - line start X
      * @param y1 - line start Y
@@ -298,20 +296,19 @@ export class Line<CustomDataType = void> implements LineGeometry, Indexable {
         )
             return true;
 
-        const m = (y2 - y1) / (x2 - x1);
+        // Axis-aligned segments that passed the outside check cross the rectangle.
+        if (x1 === x2 || y1 === y2) return true;
 
-        let y = m * (minX - x1) + y1;
-        if (y > minY && y < maxY) return true;
+        // The segment must be inside both axes for more than a single point.
+        const dx = x2 - x1,
+            dy = y2 - y1,
+            tx1 = (minX - x1) / dx,
+            tx2 = (maxX - x1) / dx,
+            ty1 = (minY - y1) / dy,
+            ty2 = (maxY - y1) / dy;
 
-        y = m * (maxX - x1) + y1;
-        if (y > minY && y < maxY) return true;
-
-        let x = (minY - y1) / m + x1;
-        if (x > minX && x < maxX) return true;
-
-        x = (maxY - y1) / m + x1;
-        if (x > minX && x < maxX) return true;
-
-        return false;
+        const enter = Math.max(Math.min(tx1, tx2), Math.min(ty1, ty2));
+        const exit = Math.min(Math.max(tx1, tx2), Math.max(ty1, ty2));
+        return enter < exit;
     }
 }
